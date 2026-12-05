@@ -29,7 +29,7 @@
         <div class="text-center" aria-label="Receipt Verification QR">{!! $qrSvg !!}</div>
 
         <div class="text-end" dir="rtl" lang="ur">
-            <div class="fw-bold fs-5">کارڈیک ہسپتال گلگت</div>
+            <div class="fw-bold fs-5">{{ config('hmis.facility_name') }}</div>
             <div class="small text-muted">سرکاری ہسپتال فیس رسید</div>
             <div class="small mt-1">{{ strtoupper(str_replace('_', ' ', $invoice->billing_category)) }}</div>
         </div>
@@ -65,7 +65,12 @@
             <tbody>
                 @foreach($invoice->items as $item)
                     <tr>
-                        <td class="fw-semibold">{{ $item->description }}</td>
+                        <td class="fw-semibold">
+                            {{ $item->description }}
+                            @if($item->performingDoctor)
+                                <div class="text-muted fw-normal" style="font-size: 0.78rem;">Dr: {{ $item->performingDoctor->name }}</div>
+                            @endif
+                        </td>
                         <td class="text-center">{{ $item->quantity }}</td>
                         <td class="text-end font-monospace">{{ number_format($item->unit_price_pkr, 2) }}</td>
                         <td class="text-end font-monospace">{{ number_format($item->line_total_pkr, 2) }}</td>

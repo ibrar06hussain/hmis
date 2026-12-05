@@ -12,4 +12,9 @@ class InvoicePolicy
     {
         return $user->can('billing.manage');
     }
+
+    public function manageTariffs(User $user): bool
+    {
+        return $user->can('billing.manage_tariffs');
+    }
 }

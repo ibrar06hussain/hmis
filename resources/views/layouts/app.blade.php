@@ -120,8 +120,14 @@
             @endcan
 
             @can('manage', \App\Modules\Billing\Models\Invoice::class)
-                <a href="{{ route('billing.index') }}" class="nav-link {{ request()->routeIs('billing.*') ? 'active' : '' }}">
+                <a href="{{ route('billing.index') }}" class="nav-link {{ request()->routeIs('billing.index', 'billing.invoices.*', 'billing.doctor-shares.*') ? 'active' : '' }}">
                     <i class="bi bi-receipt-cutoff"></i> {{ __('hmis.nav.billing') }}
+                </a>
+            @endcan
+
+            @can('manageTariffs', \App\Modules\Billing\Models\Invoice::class)
+                <a href="{{ route('billing.tariffs.index') }}" class="nav-link {{ request()->routeIs('billing.tariffs.*', 'billing.categories.*') ? 'active' : '' }}">
+                    <i class="bi bi-sliders"></i> Rate Master &amp; Tariffs
                 </a>
             @endcan
 

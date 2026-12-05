@@ -6,6 +6,7 @@ use App\Modules\AiAssistant\Http\Controllers\AiGovernanceController;
 use App\Modules\AiAssistant\Http\Controllers\ClinicianAiDraftController;
 use App\Modules\Audit\Http\Controllers\AuditOversightController;
 use App\Modules\Billing\Http\Controllers\BillingDeskController;
+use App\Modules\Billing\Http\Controllers\TariffManagementController;
 use App\Modules\Cardiology\Http\Controllers\CardiacProcedureController;
 use App\Modules\Core\Http\Controllers\LocaleController;
 use App\Modules\Emergency\Http\Controllers\EmergencyController;
@@ -149,10 +150,22 @@ Route::middleware('auth')->group(function (): void {
 
     Route::prefix('billing')->name('billing.')->group(function (): void {
         Route::get('/', [BillingDeskController::class, 'index'])->name('index');
+        Route::get('/patients/{patient}/pending-charges', [BillingDeskController::class, 'pendingCharges'])->name('patients.pending-charges');
         Route::post('/invoices', [BillingDeskController::class, 'storeInvoice'])->name('invoices.store');
         Route::get('/invoices/{invoice}/receipt', [BillingDeskController::class, 'receipt'])->name('invoices.receipt');
         Route::post('/invoices/{invoice}/pay', [BillingDeskController::class, 'recordPayment'])->name('invoices.pay');
+        Route::post('/invoices/{invoice}/apply-advance', [BillingDeskController::class, 'applyAdvance'])->name('invoices.apply-advance');
         Route::post('/invoices/{invoice}/void', [BillingDeskController::class, 'voidInvoice'])->name('invoices.void');
+        Route::post('/advances', [BillingDeskController::class, 'storeAdvance'])->name('advances.store');
+        Route::post('/advances/refund', [BillingDeskController::class, 'refundAdvance'])->name('advances.refund');
+        Route::get('/doctor-shares', [BillingDeskController::class, 'doctorShares'])->name('doctor-shares.index');
+
+        // Admin Tariff & Rate Master Console (billing.manage_tariffs)
+        Route::get('/tariffs', [TariffManagementController::class, 'index'])->name('tariffs.index');
+        Route::post('/tariffs', [TariffManagementController::class, 'storeTariff'])->name('tariffs.store');
+        Route::post('/tariffs/sync-catalogs', [TariffManagementController::class, 'syncCatalogs'])->name('tariffs.sync');
+        Route::post('/tariffs/{tariff}/category-rates', [TariffManagementController::class, 'storeCategoryRate'])->name('tariffs.category-rates.store');
+        Route::post('/categories', [TariffManagementController::class, 'storeCategory'])->name('categories.store');
     });
 
     Route::prefix('admin')->name('admin.')->group(function (): void {

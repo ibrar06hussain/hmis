@@ -42,6 +42,7 @@ class RoleAndPermissionSeeder extends Seeder
         'pharmacy.prescribe',
         'pharmacy.dispense',
         'billing.manage',
+        'billing.manage_tariffs',
         'hr.roster.manage',
         'reporting.view_executive',
         'audit.view_logs',
@@ -60,6 +61,7 @@ class RoleAndPermissionSeeder extends Seeder
         $roles = [
             'hospital_director' => [
                 'patient.view_demographics',
+                'billing.manage_tariffs',
                 'hr.roster.manage',
                 'reporting.view_executive',
                 'audit.view_logs',
@@ -69,6 +71,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'patient.view_clinical_profile',
                 'patient.view_all_clinical_governance',
                 'patient.merge',
+                'billing.manage_tariffs',
                 'hr.roster.manage',
                 'reporting.view_executive',
                 'audit.view_logs',
@@ -81,6 +84,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'patient.update_demographics',
                 'patient.merge',
                 'billing.manage',
+                'billing.manage_tariffs',
                 'hr.roster.manage',
                 'reporting.view_executive',
                 'iam.manage_users',
@@ -171,6 +175,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'encounter.create_emergency',
             ],
             'it_administrator' => [
+                'billing.manage_tariffs',
                 'iam.manage_users',
                 'audit.view_logs',
             ],
