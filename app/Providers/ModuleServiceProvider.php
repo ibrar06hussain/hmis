@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Modules\AiAssistant\Contracts\AiGatewayInterface;
 use App\Modules\AiAssistant\Services\DisabledAiGateway;
+use App\Modules\AiAssistant\Services\LingSanteAiGateway;
 use App\Modules\AiAssistant\Services\LocalDraftAiGateway;
 use App\Modules\Appointments\Models\Appointment;
 use App\Modules\Appointments\Policies\AppointmentPolicy;
@@ -55,11 +56,14 @@ class ModuleServiceProvider extends ServiceProvider
 
         // Dynamic AI gateway binding: strictly DisabledAiGateway by default (HMIS_AI_ENABLED=false)
         $this->app->bind(AiGatewayInterface::class, function (): AiGatewayInterface {
-            if ((bool) config('hmis.ai.enabled', false)) {
-                return new LocalDraftAiGateway;
+            if (! (bool) config('hmis.ai.enabled', false)) {
+                return new DisabledAiGateway;
             }
 
-            return new DisabledAiGateway;
+            return match (config('hmis.ai.provider', 'local')) {
+                'lingsante' => new LingSanteAiGateway,
+                default => new LocalDraftAiGateway,
+            };
         });
     }
 

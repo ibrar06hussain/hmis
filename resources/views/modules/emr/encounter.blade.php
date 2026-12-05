@@ -66,6 +66,8 @@
     </div>
 @endif
 
+@include('modules.ai._clinician-assistant', ['encounter' => $encounter, 'patient' => $patient])
+
 <div class="row g-4">
     {{-- Left Column: Vitals Entry & History --}}
     <div class="col-lg-5">

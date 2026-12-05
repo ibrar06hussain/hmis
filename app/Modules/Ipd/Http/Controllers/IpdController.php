@@ -53,6 +53,7 @@ class IpdController extends Controller
         $availableBeds = Bed::query()
             ->with('ward')
             ->where('status', 'available')
+            ->whereHas('ward', fn ($q) => $q->where('is_active', true))
             ->orderBy('ward_id')
             ->orderBy('bed_number')
             ->get();

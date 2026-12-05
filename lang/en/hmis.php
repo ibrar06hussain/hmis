@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'facility_name' => 'Cardiac Hospital Gilgit',
-    'subtitle' => 'Hospital Management Information System (HMIS)',
+    'facility_name' => 'GCH HIMS',
+    'subtitle' => 'Hospital Information Management System (HIMS)',
     'nav' => [
         'dashboard' => 'Dashboard',
         'mpi' => 'Master Patient Index',
@@ -29,7 +29,7 @@ return [
         'security_2fa' => '2FA Security',
     ],
     'actions' => [
-        'sign_in' => 'Sign In to HMIS',
+        'sign_in' => 'Sign In to GCH HIMS',
         'sign_out' => 'Sign Out',
         'find' => 'Find',
         'search_placeholder' => 'Search MRN, CNIC, Phone, Name (/)',

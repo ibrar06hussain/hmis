@@ -33,7 +33,7 @@ final class TotpService
 
     public function provisioningUri(string $accountLabel, string $secret, ?string $issuer = null): string
     {
-        $issuerName = $issuer ?? (string) config('hmis.facility_name', 'Cardiac Hospital Gilgit');
+        $issuerName = $issuer ?? (string) config('hmis.facility_name', 'GCH HIMS');
         $label = rawurlencode($issuerName.':'.$accountLabel);
 
         return sprintf(

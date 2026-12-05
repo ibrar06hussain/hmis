@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\AiAssistant\Http\Controllers\AiGovernanceController;
+use App\Modules\AiAssistant\Http\Controllers\ClinicianAiDraftController;
 use App\Modules\Audit\Http\Controllers\AuditOversightController;
 use App\Modules\Billing\Http\Controllers\BillingDeskController;
 use App\Modules\Cardiology\Http\Controllers\CardiacProcedureController;
@@ -192,6 +193,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/{encounter}/rapid', [RapidConsultController::class, 'show'])->name('rapid.show');
         Route::post('/{encounter}/rapid', [RapidConsultController::class, 'store'])->name('rapid.store');
         Route::post('/{encounter}/rapid/dictate-draft', [RapidConsultController::class, 'dictateDraft'])->name('rapid.dictate-draft');
+        Route::post('/{encounter}/ai-draft', ClinicianAiDraftController::class)->name('ai-draft');
         Route::get('/{encounter}/prescription-print', [RapidConsultController::class, 'printPrescription'])->name('prescription.print');
         Route::post('/{encounter}/vitals', [EncounterWorkspaceController::class, 'storeVitals'])->name('vitals.store');
         Route::post('/{encounter}/notes', [EncounterWorkspaceController::class, 'storeNote'])->name('notes.store');

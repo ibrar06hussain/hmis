@@ -21,7 +21,7 @@
     <div class="alert alert-info d-flex align-items-center gap-2 mb-4">
         <i class="bi bi-info-circle-fill fs-5"></i>
         <div>
-            <strong>Privileged Role Policy:</strong> Your role ({{ str_replace('_', ' ', $user->getRoleNames()->first() ?? 'staff') }}) is classified as privileged under Cardiac Hospital Gilgit security policy.
+            <strong>Privileged Role Policy:</strong> Your role ({{ str_replace('_', ' ', $user->getRoleNames()->first() ?? 'staff') }}) is classified as privileged under {{ config('hmis.facility_name') }} security policy.
             @if(config('hmis.two_factor_enforced'))
                 Mandatory 2FA enforcement is currently <strong>ACTIVE</strong>.
             @else

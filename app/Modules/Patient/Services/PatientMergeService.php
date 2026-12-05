@@ -111,7 +111,7 @@ final class PatientMergeService
                 'patient_id' => $lockedTarget->id,
                 'system' => 'merged_mrn',
                 'value' => $lockedSource->mrn,
-                'issuer' => config('hmis.facility_name', 'Cardiac Hospital Gilgit'),
+                'issuer' => config('hmis.facility_name', 'GCH HIMS'),
                 'is_primary' => false,
                 'verified' => true,
                 'valid_from' => $lockedSource->created_at ?? Carbon::now('UTC'),

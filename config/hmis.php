@@ -7,8 +7,8 @@ return [
     |--------------------------------------------------------------------------
     */
     'facility_code' => env('HMIS_FACILITY_CODE', 'CHG'),
-    'facility_name' => env('HMIS_FACILITY_NAME', 'Cardiac Hospital Gilgit'),
-    'facility_short_name' => env('HMIS_FACILITY_SHORT_NAME', 'CHG HMIS'),
+    'facility_name' => env('HMIS_FACILITY_NAME', 'GCH HIMS'),
+    'facility_short_name' => env('HMIS_FACILITY_SHORT_NAME', 'GCH HIMS'),
     'facility_region' => env('HMIS_FACILITY_REGION', 'Gilgit-Baltistan, Pakistan'),
 
     /*
@@ -71,6 +71,16 @@ return [
         'enabled' => (bool) env('HMIS_AI_ENABLED', false),
         'provider' => env('HMIS_AI_PROVIDER', 'disabled'),
         'whisper_url' => env('HMIS_AI_WHISPER_URL'),
+        'lingsante' => [
+            'base_url' => env('HMIS_AI_LINGSANTE_BASE_URL'),
+            'api_key' => env('HMIS_AI_LINGSANTE_API_KEY'),
+            'text_model' => env('HMIS_AI_LINGSANTE_TEXT_MODEL', 'lingsante-3.1-flash'),
+            'vision_model' => env('HMIS_AI_LINGSANTE_VISION_MODEL', 'lingsante-3.1-air-vl'),
+            'timeout_seconds' => (int) env('HMIS_AI_LINGSANTE_TIMEOUT', 30),
+            'zero_retention' => (bool) env('HMIS_AI_LINGSANTE_ZERO_RETENTION', true),
+            'verify_ssl' => (bool) env('HMIS_AI_LINGSANTE_VERIFY_SSL', true),
+            'ca_bundle' => env('HMIS_AI_LINGSANTE_CA_BUNDLE'),
+        ],
     ],
 
     'fhir' => [

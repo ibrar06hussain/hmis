@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'facility_name' => 'کارڈیک ہسپتال گلگت',
+    'facility_name' => 'GCH HIMS',
     'subtitle' => 'ہسپتال مینجمنٹ انفارمیشن سسٹم (HMIS)',
     'nav' => [
         'dashboard' => 'ڈیش بورڈ',

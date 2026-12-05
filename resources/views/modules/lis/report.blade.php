@@ -109,7 +109,7 @@
         </div>
         <div class="col-6 text-end text-muted">
             <div>Printed (PKT): {{ \App\Support\DateTimeHelper::nowDisplay() }}</div>
-            <div>Electronically generated — Cardiac Hospital Gilgit LIS</div>
+            <div>Electronically generated — {{ config('hmis.facility_name') }} LIS</div>
         </div>
     </div>
 </div>

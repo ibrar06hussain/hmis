@@ -90,6 +90,8 @@
     </div>
 </div>
 
+@include('modules.ai._clinician-assistant', ['encounter' => $encounter, 'patient' => $patient])
+
 {{-- Phase 3: Governance-Gated Offline Voice / Shorthand Dictation -> Structured [DRAFT] --}}
 <div class="hmis-card p-3 mb-3 {{ config('hmis.ai.enabled') ? 'border-info' : '' }}">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

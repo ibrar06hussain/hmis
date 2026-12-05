@@ -17,8 +17,8 @@ class HospitalOrganizationSeeder extends Seeder
         $facility = Facility::query()->updateOrCreate(
             ['code' => (string) config('hmis.facility_code', 'CHG')],
             [
-                'name' => 'Cardiac Hospital Gilgit',
-                'short_name' => 'CHG',
+                'name' => (string) config('hmis.facility_name', 'GCH HIMS'),
+                'short_name' => (string) config('hmis.facility_short_name', 'GCH HIMS'),
                 'facility_type' => 'tertiary_cardiac_hospital',
                 'city' => 'Gilgit',
                 'region' => 'Gilgit-Baltistan',
@@ -59,12 +59,26 @@ class HospitalOrganizationSeeder extends Seeder
         }
 
         $wards = [
-            ['code' => 'WARD-CCU', 'dept' => 'CCU', 'name' => 'Coronary Care Unit (CCU)', 'type' => 'ccu', 'floor' => '1st Floor', 'capacity' => 20, 'monitor' => true, 'vent' => true],
-            ['code' => 'WARD-ER', 'dept' => 'CARD-ER', 'name' => 'Cardiac Emergency Observation', 'type' => 'emergency', 'floor' => 'Ground Floor', 'capacity' => 16, 'monitor' => true, 'vent' => false],
-            ['code' => 'WARD-MALE', 'dept' => 'CARD-OPD', 'name' => 'Male Cardiology Ward', 'type' => 'general', 'floor' => '2nd Floor', 'capacity' => 36, 'monitor' => false, 'vent' => false],
-            ['code' => 'WARD-FEMALE', 'dept' => 'CARD-OPD', 'name' => 'Female Cardiology Ward', 'type' => 'general', 'floor' => '2nd Floor', 'capacity' => 32, 'monitor' => false, 'vent' => false],
+            ['code' => 'WARD-ER-ICU', 'dept' => 'CARD-ER', 'name' => 'ER ICU', 'type' => 'icu', 'floor' => 'Ground Floor', 'capacity' => 10, 'monitor' => true, 'vent' => true],
+            ['code' => 'WARD-ER-M', 'dept' => 'CARD-ER', 'name' => 'ER Ward Male', 'type' => 'emergency', 'floor' => 'Ground Floor', 'capacity' => 16, 'monitor' => true, 'vent' => false],
+            ['code' => 'WARD-ER-F', 'dept' => 'CARD-ER', 'name' => 'ER Ward Female', 'type' => 'emergency', 'floor' => 'Ground Floor', 'capacity' => 16, 'monitor' => true, 'vent' => false],
+            ['code' => 'WARD-CICU', 'dept' => 'CCU', 'name' => 'Cardiac ICU', 'type' => 'icu', 'floor' => '1st Floor', 'capacity' => 16, 'monitor' => true, 'vent' => true],
+            ['code' => 'WARD-CCU-M', 'dept' => 'CCU', 'name' => 'CCU Male', 'type' => 'ccu', 'floor' => '1st Floor', 'capacity' => 16, 'monitor' => true, 'vent' => true],
+            ['code' => 'WARD-CCU-F', 'dept' => 'CCU', 'name' => 'CCU Female', 'type' => 'ccu', 'floor' => '1st Floor', 'capacity' => 16, 'monitor' => true, 'vent' => true],
+            ['code' => 'WARD-CATH', 'dept' => 'CATH-LAB', 'name' => 'Pre/Post Cath Ward', 'type' => 'cath', 'floor' => '1st Floor', 'capacity' => 16, 'monitor' => true, 'vent' => false],
+            ['code' => 'WARD-PEADS', 'dept' => 'CARD-OPD', 'name' => 'Peads Ward', 'type' => 'pediatric', 'floor' => '2nd Floor', 'capacity' => 16, 'monitor' => true, 'vent' => false],
             ['code' => 'WARD-CSICU', 'dept' => 'CARD-SURG', 'name' => 'Cardiac Surgery ICU', 'type' => 'icu', 'floor' => '3rd Floor', 'capacity' => 12, 'monitor' => true, 'vent' => true],
+            ['code' => 'WARD-CSHDU', 'dept' => 'CARD-SURG', 'name' => 'Cardiac Surgery HDU', 'type' => 'hdu', 'floor' => '3rd Floor', 'capacity' => 12, 'monitor' => true, 'vent' => false],
+            ['code' => 'WARD-MALE', 'dept' => 'CARD-OPD', 'name' => 'General Ward Male', 'type' => 'general', 'floor' => '2nd Floor', 'capacity' => 32, 'monitor' => false, 'vent' => false],
+            ['code' => 'WARD-FEMALE', 'dept' => 'CARD-OPD', 'name' => 'General Ward Female', 'type' => 'general', 'floor' => '2nd Floor', 'capacity' => 32, 'monitor' => false, 'vent' => false],
+            ['code' => 'WARD-DIALYSIS', 'dept' => 'CARD-OPD', 'name' => 'Dialysis Ward / Unit', 'type' => 'dialysis', 'floor' => 'Ground Floor', 'capacity' => 12, 'monitor' => true, 'vent' => false],
+            ['code' => 'WARD-PRIVATE', 'dept' => 'CARD-OPD', 'name' => 'Private Rooms', 'type' => 'private', 'floor' => '4th Floor', 'capacity' => 20, 'monitor' => false, 'vent' => false],
         ];
+
+        // Deactivate legacy combined placeholder wards now replaced by dedicated wards
+        Ward::query()
+            ->whereIn('code', ['WARD-CCU', 'WARD-ER'])
+            ->update(['is_active' => false]);
 
         foreach ($wards as $wardData) {
             $ward = Ward::query()->updateOrCreate(

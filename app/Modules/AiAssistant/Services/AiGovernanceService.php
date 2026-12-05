@@ -59,6 +59,7 @@ final class AiGovernanceService
         private readonly AiGatewayInterface $gateway,
         private readonly AuditLogger $auditLogger,
         private readonly OfflineDictationParserService $dictationParser,
+        private readonly PhiRedactionService $phiRedaction,
     ) {}
 
     /**
@@ -132,16 +133,14 @@ final class AiGovernanceService
             }
         }
 
-        // 5. Data Minimization: pass only scoped non-identifiable clinical metadata (MRN + counts + coded diagnoses)
-        $scopedContext = $patient !== null ? [
-            'mrn' => $patient->mrn,
-            'encounters_count' => $patient->encounters()->count(),
-            'active_allergies_count' => $patient->activeAllergies()->count(),
-            'diagnoses' => $patient->diagnoses()->limit(10)->get()->map(fn ($d) => "{$d->coding_system} {$d->code}: {$d->display_name}")->all(),
-        ] : [];
+        // 5. HIPAA Safe Harbor / GDPR Data Minimization & De-Identification
+        $scopedContext = $this->phiRedaction->buildDeidentifiedContext($patient, $additionalPrompt);
 
         $draft = $this->gateway->generateDraft($toolName, $scopedContext);
-        $log = $this->recordLog($actor, $patient, $toolName, 'draft_generated', $additionalPrompt, $draft, $startedAt);
+        $scrubbedPrompt = $additionalPrompt !== null
+            ? $this->phiRedaction->scrubText($additionalPrompt, $patient)
+            : null;
+        $log = $this->recordLog($actor, $patient, $toolName, 'draft_generated', $scrubbedPrompt, $draft, $startedAt);
 
         return [
             'allowed' => true,

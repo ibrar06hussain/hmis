@@ -16,7 +16,7 @@
                 <span class="badge bg-danger rounded-circle p-2"><i class="bi bi-heart-pulse-fill"></i></span>
                 <div>
                     <div class="fw-bold text-white lh-sm">{{ config('hmis.facility_short_name') }}</div>
-                    <small class="text-white-50">{{ __('hmis.facility_name') }}</small>
+                    <small class="text-white-50">{{ config('hmis.facility_short_name') !== __('hmis.facility_name') ? __('hmis.facility_name') : __('hmis.subtitle') }}</small>
                 </div>
             </div>
         </div>

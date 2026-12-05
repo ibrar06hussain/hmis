@@ -32,10 +32,11 @@ final class HospitalReportingService
         $nowUtc = Carbon::now('UTC');
         $todayPkt = Carbon::now(config('hmis.display_timezone', 'Asia/Karachi'))->toDateString();
 
-        // 1. Ward & Bed Occupancy
-        $totalBeds = Bed::query()->count();
-        $occupiedBeds = Bed::query()->where('status', 'occupied')->count();
-        $cleaningBeds = Bed::query()->where('status', 'cleaning')->count();
+        // 1. Ward & Bed Occupancy (active wards only)
+        $activeBedQuery = fn () => Bed::query()->whereHas('ward', fn ($q) => $q->where('is_active', true));
+        $totalBeds = $activeBedQuery()->count();
+        $occupiedBeds = $activeBedQuery()->where('status', 'occupied')->count();
+        $cleaningBeds = $activeBedQuery()->where('status', 'cleaning')->count();
         $occupancyPercent = $totalBeds > 0 ? round(($occupiedBeds / $totalBeds) * 100, 1) : 0.0;
 
         $wardBreakdown = Ward::query()
